@@ -1,0 +1,272 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dev-agency-active
+  namespace: production
+  labels:
+    app: dev-agency
+    service-type: active
+  annotations:
+    service.alpha.kubernetes.io/tolerate-unready-endpoints: "true"
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 3000
+      protocol: TCP
+      name: http
+  selector:
+    app: dev-agency
+    color: blue  # This will be switched between blue and green
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dev-agency-blue
+  namespace: production
+  labels:
+    app: dev-agency
+    service-type: blue
+    color: blue
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 3000
+      protocol: TCP
+      name: http
+  selector:
+    app: dev-agency
+    color: blue
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dev-agency-green
+  namespace: production
+  labels:
+    app: dev-agency
+    service-type: green
+    color: green
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 3000
+      protocol: TCP
+      name: http
+  selector:
+    app: dev-agency
+    color: green
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dev-agency-preview
+  namespace: production
+  labels:
+    app: dev-agency
+    service-type: preview
+  annotations:
+    nginx.ingress.kubernetes.io/auth-type: basic
+    nginx.ingress.kubernetes.io/auth-secret: basic-auth
+    nginx.ingress.kubernetes.io/auth-realm: 'Preview Environment - Authentication Required'
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 3000
+      protocol: TCP
+      name: http
+  selector:
+    app: dev-agency
+    # This selector will be updated to point to the inactive environment for testing
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-agency-production
+  namespace: production
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/rate-limit-window: "1m"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "300"
+spec:
+  tls:
+    - hosts:
+        - dev-agency.com
+      secretName: dev-agency-tls
+  rules:
+    - host: dev-agency.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dev-agency-active
+                port:
+                  number: 80
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-agency-preview
+  namespace: production
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/auth-type: basic
+    nginx.ingress.kubernetes.io/auth-secret: basic-auth
+    nginx.ingress.kubernetes.io/auth-realm: 'Preview Environment - Authentication Required'
+spec:
+  tls:
+    - hosts:
+        - preview.dev-agency.com
+      secretName: dev-agency-preview-tls
+  rules:
+    - host: preview.dev-agency.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dev-agency-preview
+                port:
+                  number: 80
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: basic-auth
+  namespace: production
+type: Opaque
+data:
+  auth: YWRtaW46JGFwcjEkbjdDdTZnSGwkRTQ3b2dmQW5H  # admin:preview123 (change this!)
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: blue-green-scripts
+  namespace: production
+data:
+  switch-traffic.sh: |
+    #!/bin/bash
+    set -e
+    
+    NAMESPACE=${1:-production}
+    TARGET_COLOR=${2:-blue}
+    
+    echo "Switching traffic to $TARGET_COLOR in namespace $NAMESPACE"
+    
+    # Update the active service selector
+    kubectl patch service dev-agency-active -n $NAMESPACE -p "{\"spec\":{\"selector\":{\"color\":\"$TARGET_COLOR\"}}}"
+    
+    # Update the preview service to point to the inactive environment
+    PREVIEW_COLOR="blue"
+    if [ "$TARGET_COLOR" = "blue" ]; then
+      PREVIEW_COLOR="green"
+    fi
+    
+    kubectl patch service dev-agency-preview -n $NAMESPACE -p "{\"spec\":{\"selector\":{\"color\":\"$PREVIEW_COLOR\"}}}"
+    
+    echo "Traffic switched successfully"
+    echo "Active environment: $TARGET_COLOR"
+    echo "Preview environment: $PREVIEW_COLOR"
+  
+  health-check.sh: |
+    #!/bin/bash
+    set -e
+    
+    SERVICE_NAME=${1:-dev-agency-active}
+    NAMESPACE=${2:-production}
+    TIMEOUT=${3:-300}
+    
+    echo "Running health check for service $SERVICE_NAME in namespace $NAMESPACE"
+    
+    # Port forward to the service
+    kubectl port-forward service/$SERVICE_NAME 8080:80 -n $NAMESPACE &
+    PORT_FORWARD_PID=$!
+    
+    # Wait for port forward to be ready
+    sleep 10
+    
+    # Function to cleanup
+    cleanup() {
+      kill $PORT_FORWARD_PID 2>/dev/null || true
+    }
+    trap cleanup EXIT
+    
+    # Run health checks
+    ELAPSED=0
+    while [ $ELAPSED -lt $TIMEOUT ]; do
+      if curl -f http://localhost:8080/api/health >/dev/null 2>&1; then
+        echo "Health check passed at $ELAPSED seconds"
+        exit 0
+      fi
+      
+      echo "Health check failed, retrying in 10 seconds..."
+      sleep 10
+      ELAPSED=$((ELAPSED + 10))
+    done
+    
+    echo "Health check failed after $TIMEOUT seconds"
+    exit 1
+  
+  rollback.sh: |
+    #!/bin/bash
+    set -e
+    
+    NAMESPACE=${1:-production}
+    
+    echo "Starting rollback process in namespace $NAMESPACE"
+    
+    # Get current active color
+    CURRENT_COLOR=$(kubectl get service dev-agency-active -n $NAMESPACE -o jsonpath='{.spec.selector.color}')
+    
+    # Determine rollback color
+    ROLLBACK_COLOR="blue"
+    if [ "$CURRENT_COLOR" = "blue" ]; then
+      ROLLBACK_COLOR="green"
+    fi
+    
+    echo "Current active color: $CURRENT_COLOR"
+    echo "Rolling back to: $ROLLBACK_COLOR"
+    
+    # Check if rollback target exists and is healthy
+    if ! kubectl get deployment dev-agency-$ROLLBACK_COLOR -n $NAMESPACE >/dev/null 2>&1; then
+      echo "Error: Rollback target deployment dev-agency-$ROLLBACK_COLOR not found"
+      exit 1
+    fi
+    
+    # Scale up rollback deployment if needed
+    kubectl scale deployment dev-agency-$ROLLBACK_COLOR --replicas=3 -n $NAMESPACE
+    
+    # Wait for rollback deployment to be ready
+    kubectl wait --for=condition=available deployment/dev-agency-$ROLLBACK_COLOR -n $NAMESPACE --timeout=300s
+    
+    # Switch traffic
+    kubectl patch service dev-agency-active -n $NAMESPACE -p "{\"spec\":{\"selector\":{\"color\":\"$ROLLBACK_COLOR\"}}}"
+    
+    # Update preview to point to the now-inactive environment
+    kubectl patch service dev-agency-preview -n $NAMESPACE -p "{\"spec\":{\"selector\":{\"color\":\"$CURRENT_COLOR\"}}}"
+    
+    echo "Rollback completed successfully"
+    echo "Active environment: $ROLLBACK_COLOR"
+    echo "Previous environment ($CURRENT_COLOR) available for testing at preview.dev-agency.com"

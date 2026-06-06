@@ -1,0 +1,344 @@
+replicaCount: 2
+
+# Blue-Green Deployment Configuration
+color: ""  # Set to "blue" or "green" for blue-green deployments
+blueGreen:
+  enabled: false
+  strategy: "blue-green"  # Options: blue-green, canary, rolling
+
+image:
+  repository: ghcr.io/your-org/dev-agency
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext:
+  fsGroup: 2000
+
+securityContext:
+  capabilities:
+    drop:
+    - ALL
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 1001
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3000
+  name: ""  # Override service name for blue-green deployments
+  annotations: {}
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/rate-limit-window: "1m"
+  hosts:
+    - host: dev-agency.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: dev-agency-tls
+      hosts:
+        - dev-agency.example.com
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values:
+                  - dev-agency
+          topologyKey: kubernetes.io/hostname
+
+# Environment variables
+env:
+  NODE_ENV: production
+  NEXT_TELEMETRY_DISABLED: "1"
+  PORT: "3000"
+
+# Secrets
+secrets:
+  mongodb:
+    uri: ""
+  nextauth:
+    secret: ""
+    url: ""
+  encryption:
+    key: ""
+
+# Database configuration
+database:
+  host: ""
+  port: 27017
+  name: "dev-agency"
+  username: ""
+  password: ""
+
+# MongoDB dependency
+mongodb:
+  enabled: true
+  auth:
+    enabled: true
+    rootUser: admin
+    rootPassword: "mongodb-root-password"
+    username: "dev-agency"
+    password: "dev-agency-password"
+    database: "dev-agency"
+  architecture: replicaset
+  replicaCount: 3
+  persistence:
+    enabled: true
+    size: 20Gi
+    storageClass: "fast-ssd"
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+  backup:
+    enabled: true
+    schedule: "0 2 * * *"
+    retention: 7
+
+# Redis dependency
+redis:
+  enabled: true
+  auth:
+    enabled: true
+    password: "redis-password"
+  architecture: replicaset
+  master:
+    persistence:
+      enabled: true
+      size: 8Gi
+      storageClass: "fast-ssd"
+  replica:
+    replicaCount: 2
+    persistence:
+      enabled: true
+      size: 8Gi
+      storageClass: "fast-ssd"
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+
+# Monitoring
+monitoring:
+  enabled: true
+  prometheus:
+    enabled: true
+    port: 9090
+    path: /metrics
+  grafana:
+    enabled: true
+    dashboards:
+      enabled: true
+  alerts:
+    enabled: true
+    rules:
+      - alert: HighCPUUsage
+        expr: cpu_usage > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage detected"
+      - alert: HighMemoryUsage
+        expr: memory_usage > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage detected"
+      - alert: ApplicationDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Application is down"
+
+# Health checks
+healthCheck:
+  enabled: true
+  path: /api/health
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+  successThreshold: 1
+
+# Readiness probe
+readinessProbe:
+  enabled: true
+  path: /api/health
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  timeoutSeconds: 3
+  failureThreshold: 3
+  successThreshold: 1
+
+# Liveness probe
+livenessProbe:
+  enabled: true
+  path: /api/health
+  initialDelaySeconds: 60
+  periodSeconds: 30
+  timeoutSeconds: 10
+  failureThreshold: 3
+  successThreshold: 1
+
+# Logging
+logging:
+  level: info
+  format: json
+  destinations:
+    - stdout
+    - file
+  rotation:
+    enabled: true
+    maxSize: 100m
+    maxAge: 7
+    maxBackups: 10
+
+# Security
+security:
+  networkPolicy:
+    enabled: true
+    ingress:
+      - from:
+          - namespaceSelector:
+              matchLabels:
+                name: ingress-nginx
+        ports:
+          - protocol: TCP
+            port: 3000
+      - from:
+          - namespaceSelector:
+              matchLabels:
+                name: monitoring
+        ports:
+          - protocol: TCP
+            port: 9090
+    egress:
+      - to:
+          - namespaceSelector:
+              matchLabels:
+                name: kube-system
+        ports:
+          - protocol: TCP
+            port: 53
+          - protocol: UDP
+            port: 53
+      - to: []
+        ports:
+          - protocol: TCP
+            port: 443
+          - protocol: TCP
+            port: 80
+  podSecurityPolicy:
+    enabled: true
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    runAsNonRoot: true
+    requiredDropCapabilities:
+      - ALL
+
+# Backup
+backup:
+  enabled: true
+  schedule: "0 3 * * *"
+  retention: 30
+  storage:
+    type: s3
+    bucket: "dev-agency-backups"
+    region: "us-east-1"
+    endpoint: ""
+    accessKey: ""
+    secretKey: ""
+
+# Environment-specific values
+environments:
+  staging:
+    replicaCount: 1
+    resources:
+      limits:
+        cpu: 250m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    autoscaling:
+      enabled: false
+    mongodb:
+      replicaCount: 1
+      persistence:
+        size: 10Gi
+    redis:
+      replica:
+        replicaCount: 1
+        persistence:
+          size: 4Gi
+  production:
+    replicaCount: 3
+    resources:
+      limits:
+        cpu: 1000m
+        memory: 1Gi
+      requests:
+        cpu: 500m
+        memory: 512Mi
+    autoscaling:
+      enabled: true
+      minReplicas: 3
+      maxReplicas: 20
+    mongodb:
+      replicaCount: 3
+      persistence:
+        size: 100Gi
+    redis:
+      replica:
+        replicaCount: 3
+        persistence:
+          size: 20Gi

@@ -1,0 +1,270 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradients for depth and vibrancy -->
+    <radialGradient id="bgGradient" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" style="stop-color:#E8D5F2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B794F6;stop-opacity:1" />
+    </radialGradient>
+    
+    <linearGradient id="micGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#9F7AEA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#553C9A;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="guitarGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#D53F8C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#97266D;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="badgeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4299E1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2B6CB0;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="speakerGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#38B2AC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#285E61;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="pianoGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#805AD5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#553C9A;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGradient)"/>
+  
+  <!-- Musical note decorations floating around -->
+  <g id="floatingNotes" opacity="0.3">
+    <circle cx="100" cy="80" r="8" fill="#553C9A"/>
+    <rect x="105" y="65" width="3" height="25" fill="#553C9A"/>
+    
+    <circle cx="700" cy="120" r="8" fill="#D53F8C"/>
+    <rect x="705" y="105" width="3" height="25" fill="#D53F8C"/>
+    
+    <circle cx="150" cy="500" r="8" fill="#4299E1"/>
+    <rect x="155" y="485" width="3" height="25" fill="#4299E1"/>
+    
+    <circle cx="650" cy="480" r="8" fill="#38B2AC"/>
+    <rect x="655" y="465" width="3" height="25" fill="#38B2AC"/>
+  </g>
+  
+  <!-- Central Badge -->
+  <circle cx="400" cy="300" r="140" fill="url(#badgeGradient)" stroke="#2B6CB0" stroke-width="8"/>
+  <circle cx="400" cy="300" r="125" fill="none" stroke="#E2E8F0" stroke-width="3"/>
+  
+  <!-- Main Characters in Center -->
+  
+  <!-- Microphone Character (Left center) -->
+  <g id="microphoneChar" transform="translate(340, 250)">
+    <!-- Mic head -->
+    <ellipse cx="0" cy="0" rx="25" ry="35" fill="url(#micGradient)" stroke="#2D3748" stroke-width="3"/>
+    <ellipse cx="0" cy="-5" rx="20" ry="25" fill="#A78BFA" opacity="0.7"/>
+    <!-- Mic handle -->
+    <rect x="-8" y="30" width="16" height="40" rx="8" fill="#4A5568" stroke="#2D3748" stroke-width="2"/>
+    <!-- Face -->
+    <circle cx="-8" cy="-8" r="4" fill="#2D3748"/>
+    <circle cx="8" cy="-8" r="4" fill="#2D3748"/>
+    <path d="M -8 8 Q 0 16 8 8" stroke="#2D3748" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Arms -->
+    <circle cx="-35" cy="15" r="8" fill="url(#micGradient)"/>
+    <rect x="-40" y="10" width="20" height="10" rx="5" fill="url(#micGradient)"/>
+    <circle cx="35" cy="15" r="8" fill="url(#micGradient)"/>
+    <rect x="20" y="10" width="20" height="10" rx="5" fill="url(#micGradient)"/>
+    <!-- Legs -->
+    <ellipse cx="-12" cy="85" rx="8" ry="12" fill="url(#micGradient)"/>
+    <rect x="-18" y="70" width="12" height="25" rx="6" fill="url(#micGradient)"/>
+    <ellipse cx="12" cy="85" rx="8" ry="12" fill="url(#micGradient)"/>
+    <rect x="6" y="70" width="12" height="25" rx="6" fill="url(#micGradient)"/>
+    <!-- Sound waves -->
+    <path d="M 50 -10 Q 60 0 50 10" stroke="#A78BFA" stroke-width="3" fill="none"/>
+    <path d="M 55 -15 Q 70 0 55 15" stroke="#A78BFA" stroke-width="2" fill="none"/>
+  </g>
+  
+  <!-- Guitar Character (Right center) -->
+  <g id="guitarChar" transform="translate(460, 260)">
+    <!-- Guitar body -->
+    <ellipse cx="0" cy="20" rx="30" ry="45" fill="url(#guitarGradient)" stroke="#2D3748" stroke-width="3"/>
+    <ellipse cx="0" cy="20" rx="22" ry="35" fill="#F56565" opacity="0.7"/>
+    <circle cx="0" cy="20" r="8" fill="#2D3748"/>
+    <!-- Guitar neck -->
+    <rect x="-5" y="-30" width="10" height="50" fill="#D69E2E" stroke="#2D3748" stroke-width="2"/>
+    <!-- Strings -->
+    <line x1="-3" y1="-25" x2="-3" y2="60" stroke="#4A5568" stroke-width="1"/>
+    <line x1="0" y1="-25" x2="0" y2="60" stroke="#4A5568" stroke-width="1"/>
+    <line x1="3" y1="-25" x2="3" y2="60" stroke="#4A5568" stroke-width="1"/>
+    <!-- Head -->
+    <circle cx="0" y="-40" r="15" fill="url(#guitarGradient)" stroke="#2D3748" stroke-width="3"/>
+    <!-- Face -->
+    <circle cx="-5" cy="-43" r="3" fill="#2D3748"/>
+    <circle cx="5" cy="-43" r="3" fill="#2D3748"/>
+    <path d="M -5 -35 Q 0 -30 5 -35" stroke="#2D3748" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Arms -->
+    <circle cx="-40" cy="10" r="8" fill="url(#guitarGradient)"/>
+    <rect x="-45" y="5" width="20" height="10" rx="5" fill="url(#guitarGradient)"/>
+    <circle cx="40" cy="10" r="8" fill="url(#guitarGradient)"/>
+    <rect x="25" y="5" width="20" height="10" rx="5" fill="url(#guitarGradient)"/>
+    <!-- Legs -->
+    <ellipse cx="-12" cy="80" rx="8" ry="12" fill="url(#guitarGradient)"/>
+    <rect x="-18" y="65" width="12" height="25" rx="6" fill="url(#guitarGradient)"/>
+    <ellipse cx="12" cy="80" rx="8" ry="12" fill="url(#guitarGradient)"/>
+    <rect x="6" y="65" width="12" height="25" rx="6" fill="url(#guitarGradient)"/>
+  </g>
+  
+  <!-- Title Text in Badge -->
+  <text x="400" y="380" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF" stroke="#2B6CB0" stroke-width="1">SOUND EXPLORERS</text>
+  <text x="400" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#E2E8F0">Music Edition</text>
+  
+  <!-- Surrounding Musical Instrument Characters -->
+  
+  <!-- Headphones Character (Top Left) -->
+  <g id="headphonesChar" transform="translate(150, 150)">
+    <!-- Headband -->
+    <path d="M -25 0 Q 0 -20 25 0" stroke="#4A5568" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M -25 0 Q 0 -15 25 0" stroke="#718096" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- Left ear cup -->
+    <circle cx="-25" cy="0" r="18" fill="url(#speakerGradient)" stroke="#2D3748" stroke-width="3"/>
+    <circle cx="-25" cy="0" r="12" fill="#4FD1C7"/>
+    <!-- Right ear cup -->
+    <circle cx="25" cy="0" r="18" fill="url(#speakerGradient)" stroke="#2D3748" stroke-width="3"/>
+    <circle cx="25" cy="0" r="12" fill="#4FD1C7"/>
+    <!-- Face on left ear cup -->
+    <circle cx="-28" cy="-5" r="3" fill="#2D3748"/>
+    <circle cx="-22" cy="-5" r="3" fill="#2D3748"/>
+    <path d="M -28 5 Q -25 10 -22 5" stroke="#2D3748" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Arms -->
+    <circle cx="-45" cy="20" r="8" fill="url(#speakerGradient)"/>
+    <rect x="-50" y="15" width="20" height="10" rx="5" fill="url(#speakerGradient)"/>
+    <circle cx="45" cy="20" r="8" fill="url(#speakerGradient)"/>
+    <rect x="30" y="15" width="20" height="10" rx="5" fill="url(#speakerGradient)"/>
+    <!-- Legs -->
+    <ellipse cx="-12" cy="55" rx="8" ry="12" fill="url(#speakerGradient)"/>
+    <rect x="-18" y="40" width="12" height="25" rx="6" fill="url(#speakerGradient)"/>
+    <ellipse cx="12" cy="55" rx="8" ry="12" fill="url(#speakerGradient)"/>
+    <rect x="6" y="40" width="12" height="25" rx="6" fill="url(#speakerGradient)"/>
+  </g>
+  
+  <!-- Speaker Character (Top Right) -->
+  <g id="speakerChar" transform="translate(650, 150)">
+    <!-- Speaker box -->
+    <rect x="-25" y="-20" width="50" height="70" rx="10" fill="url(#speakerGradient)" stroke="#2D3748" stroke-width="3"/>
+    <!-- Speaker cone -->
+    <circle cx="0" cy="5" r="20" fill="#4FD1C7" stroke="#2D3748" stroke-width="2"/>
+    <circle cx="0" cy="5" r="12" fill="#38B2AC"/>
+    <circle cx="0" cy="5" r="5" fill="#2D3748"/>
+    <!-- Tweeter -->
+    <circle cx="0" cy="-10" r="8" fill="#81E6D9" stroke="#2D3748" stroke-width="2"/>
+    <circle cx="0" cy="-10" r="4" fill="#2D3748"/>
+    <!-- Face -->
+    <circle cx="-8" cy="5" r="2" fill="#FFFFFF"/>
+    <circle cx="8" cy="5" r="2" fill="#FFFFFF"/>
+    <path d="M -6 15 Q 0 20 6 15" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Arms -->
+    <circle cx="-40" cy="10" r="8" fill="url(#speakerGradient)"/>
+    <rect x="-45" y="5" width="20" height="10" rx="5" fill="url(#speakerGradient)"/>
+    <circle cx="40" cy="10" r="8" fill="url(#speakerGradient)"/>
+    <rect x="25" y="5" width="20" height="10" rx="5" fill="url(#speakerGradient)"/>
+    <!-- Legs -->
+    <ellipse cx="-12" cy="70" rx="8" ry="12" fill="url(#speakerGradient)"/>
+    <rect x="-18" y="55" width="12" height="25" rx="6" fill="url(#speakerGradient)"/>
+    <ellipse cx="12" cy="70" rx="8" ry="12" fill="url(#speakerGradient)"/>
+    <rect x="6" y="55" width="12" height="25" rx="6" fill="url(#speakerGradient)"/>
+    <!-- Sound waves -->
+    <path d="M 30 0 Q 40 5 30 10" stroke="#4FD1C7" stroke-width="2" fill="none"/>
+    <path d="M 35 -5 Q 50 5 35 15" stroke="#4FD1C7" stroke-width="2" fill="none"/>
+  </g>
+  
+  <!-- Piano Keys Character (Bottom Left) -->
+  <g id="pianoChar" transform="translate(150, 450)">
+    <!-- Piano keys base -->
+    <rect x="-30" y="-15" width="60" height="30" rx="5" fill="url(#pianoGradient)" stroke="#2D3748" stroke-width="3"/>
+    <!-- White keys -->
+    <rect x="-25" y="-10" width="8" height="20" fill="#FFFFFF" stroke="#2D3748" stroke-width="1"/>
+    <rect x="-15" y="-10" width="8" height="20" fill="#FFFFFF" stroke="#2D3748" stroke-width="1"/>
+    <rect x="-5" y="-10" width="8" height="20" fill="#FFFFFF" stroke="#2D3748" stroke-width="1"/>
+    <rect x="5" y="-10" width="8" height="20" fill="#FFFFFF" stroke="#2D3748" stroke-width="1"/>
+    <rect x="15" y="-10" width="8" height="20" fill="#FFFFFF" stroke="#2D3748" stroke-width="1"/>
+    <!-- Black keys -->
+    <rect x="-20" y="-10" width="5" height="12" fill="#2D3748"/>
+    <rect x="-10" y="-10" width="5" height="12" fill="#2D3748"/>
+    <rect x="10" y="-10" width="5" height="12" fill="#2D3748"/>
+    <!-- Face -->
+    <circle cx="-8" cy="0" r="3" fill="#2D3748"/>
+    <circle cx="8" cy="0" r="3" fill="#2D3748"/>
+    <path d="M -6 8 Q 0 12 6 8" stroke="#2D3748" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Arms -->
+    <circle cx="-45" cy="5" r="8" fill="url(#pianoGradient)"/>
+    <rect x="-50" y="0" width="20" height="10" rx="5" fill="url(#pianoGradient)"/>
+    <circle cx="45" cy="5" r="8" fill="url(#pianoGradient)"/>
+    <rect x="30" y="0" width="20" height="10" rx="5" fill="url(#pianoGradient)"/>
+    <!-- Legs -->
+    <ellipse cx="-12" cy="40" rx="8" ry="12" fill="url(#pianoGradient)"/>
+    <rect x="-18" y="25" width="12" height="25" rx="6" fill="url(#pianoGradient)"/>
+    <ellipse cx="12" cy="40" rx="8" ry="12" fill="url(#pianoGradient)"/>
+    <rect x="6" y="25" width="12" height="25" rx="6" fill="url(#pianoGradient)"/>
+  </g>
+  
+  <!-- Drum Character (Bottom Right) -->
+  <g id="drumChar" transform="translate(650, 450)">
+    <!-- Drum body -->
+    <ellipse cx="0" cy="0" rx="30" ry="15" fill="url(#guitarGradient)" stroke="#2D3748" stroke-width="3"/>
+    <rect x="-30" y="-15" width="60" height="30" fill="url(#guitarGradient)" stroke="#2D3748" stroke-width="3"/>
+    <ellipse cx="0" cy="-15" rx="30" ry="15" fill="#F56565" stroke="#2D3748" stroke-width="3"/>
+    <!-- Drum rim -->
+    <ellipse cx="0" cy="-15" rx="25" ry="12" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- Drumsticks -->
+    <rect x="-40" y="-25" width="3" height="20" rx="1" fill="#D69E2E" transform="rotate(-30)" stroke="#2D3748" stroke-width="1"/>
+    <rect x="40" y="-25" width="3" height="20" rx="1" fill="#D69E2E" transform="rotate(30)" stroke="#2D3748" stroke-width="1"/>
+    <!-- Face -->
+    <circle cx="-8" cy="-10" r="3" fill="#2D3748"/>
+    <circle cx="8" cy="-10" r="3" fill="#2D3748"/>
+    <path d="M -6 -2 Q 0 2 6 -2" stroke="#2D3748" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Arms -->
+    <circle cx="-40" cy="0" r="8" fill="url(#guitarGradient)"/>
+    <rect x="-45" y="-5" width="20" height="10" rx="5" fill="url(#guitarGradient)"/>
+    <circle cx="40" cy="0" r="8" fill="url(#guitarGradient)"/>
+    <rect x="25" y="-5" width="20" height="10" rx="5" fill="url(#guitarGradient)"/>
+    <!-- Legs -->
+    <ellipse cx="-12" cy="35" rx="8" ry="12" fill="url(#guitarGradient)"/>
+    <rect x="-18" y="20" width="12" height="25" rx="6" fill="url(#guitarGradient)"/>
+    <ellipse cx="12" cy="35" rx="8" ry="12" fill="url(#guitarGradient)"/>
+    <rect x="6" y="20" width="12" height="25" rx="6" fill="url(#guitarGradient)"/>
+  </g>
+  
+  <!-- Vinyl Record Character (Bottom center) -->
+  <g id="vinylChar" transform="translate(400, 520)">
+    <!-- Record -->
+    <circle cx="0" cy="0" r="25" fill="#2D3748" stroke="#4A5568" stroke-width="3"/>
+    <circle cx="0" cy="0" r="20" fill="#2D3748"/>
+    <circle cx="0" cy="0" r="15" fill="#4A5568"/>
+    <circle cx="0" cy="0" r="10" fill="#2D3748"/>
+    <circle cx="0" cy="0" r="4" fill="#FFFFFF"/>
+    <!-- Grooves -->
+    <circle cx="0" cy="0" r="18" fill="none" stroke="#4A5568" stroke-width="1"/>
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#4A5568" stroke-width="1"/>
+    <!-- Face -->
+    <circle cx="-6" cy="-5" r="2" fill="#FFFFFF"/>
+    <circle cx="6" cy="-5" r="2" fill="#FFFFFF"/>
+    <path d="M -4 5 Q 0 8 4 5" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Arms -->
+    <circle cx="-35" cy="10" r="8" fill="#2D3748"/>
+    <rect x="-40" y="5" width="20" height="10" rx="5" fill="#2D3748"/>
+    <circle cx="35" cy="10" r="8" fill="#2D3748"/>
+    <rect x="20" y="5" width="20" height="10" rx="5" fill="#2D3748"/>
+    <!-- Legs -->
+    <ellipse cx="-10" cy="40" rx="6" ry="10" fill="#2D3748"/>
+    <rect x="-15" y="30" width="10" height="20" rx="5" fill="#2D3748"/>
+    <ellipse cx="10" cy="40" rx="6" ry="10" fill="#2D3748"/>
+    <rect x="5" y="30" width="10" height="20" rx="5" fill="#2D3748"/>
+  </g>
+  
+  <!-- Music note staff decoration at bottom -->
+  <g id="staffLines" opacity="0.4">
+    <line x1="50" y1="550" x2="750" y2="550" stroke="#2D3748" stroke-width="2"/>
+    <line x1="50" y1="560" x2="750" y2="560" stroke="#2D3748" stroke-width="2"/>
+    <line x1="50" y1="570" x2="750" y2="570" stroke="#2D3748" stroke-width="2"/>
+    <line x1="50" y1="580" x2="750" y2="580" stroke="#2D3748" stroke-width="2"/>
+    <line x1="50" y1="590" x2="750" y2="590" stroke="#2D3748" stroke-width="2"/>
+  </g>
+</svg>

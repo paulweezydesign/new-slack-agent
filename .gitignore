@@ -126,3 +126,21 @@ temp/
 
 # Local development
 .local/
+
+# Local agent/editor state
+.cursor/
+.clinerules/
+.impeccable/
+.planning/
+.taskmaster/
+.vscode/
+
+# Generated agent/runtime build output
+.mastra/
+.react-router/
+.swc/
+playwright-report/
+test-results/
+reports/
+agency-console-smoke*.png
+src/lib - Copy.zip

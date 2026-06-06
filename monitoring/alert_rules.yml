@@ -1,0 +1,218 @@
+groups:
+  - name: dev-agency.rules
+    rules:
+      # Application health alerts
+      - alert: ApplicationDown
+        expr: up{job="dev-agency-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: dev-agency
+        annotations:
+          summary: "Dev Agency application is down"
+          description: "The Dev Agency application has been down for more than 1 minute."
+          runbook_url: "https://runbooks.dev-agency.com/application-down"
+
+      - alert: HighErrorRate
+        expr: (rate(http_requests_total{job="dev-agency-app",status=~"5.."}[5m]) / rate(http_requests_total{job="dev-agency-app"}[5m])) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          service: dev-agency
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is above 10% for the last 5 minutes."
+          runbook_url: "https://runbooks.dev-agency.com/high-error-rate"
+
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{job="dev-agency-app"}[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+          service: dev-agency
+        annotations:
+          summary: "High response time detected"
+          description: "95th percentile response time is above 2 seconds."
+          runbook_url: "https://runbooks.dev-agency.com/high-response-time"
+
+      # Resource usage alerts
+      - alert: HighCPUUsage
+        expr: (1 - rate(node_cpu_seconds_total{mode="idle"}[5m])) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          service: infrastructure
+        annotations:
+          summary: "High CPU usage detected"
+          description: "CPU usage is above 80% for the last 5 minutes on {{ $labels.instance }}."
+          runbook_url: "https://runbooks.dev-agency.com/high-cpu-usage"
+
+      - alert: HighMemoryUsage
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          service: infrastructure
+        annotations:
+          summary: "High memory usage detected"
+          description: "Memory usage is above 80% for the last 5 minutes on {{ $labels.instance }}."
+          runbook_url: "https://runbooks.dev-agency.com/high-memory-usage"
+
+      - alert: LowDiskSpace
+        expr: (node_filesystem_avail_bytes{fstype!="tmpfs"} / node_filesystem_size_bytes{fstype!="tmpfs"}) < 0.1
+        for: 5m
+        labels:
+          severity: critical
+          service: infrastructure
+        annotations:
+          summary: "Low disk space detected"
+          description: "Disk space is below 10% on {{ $labels.instance }}."
+          runbook_url: "https://runbooks.dev-agency.com/low-disk-space"
+
+      # Database alerts
+      - alert: MongoDBDown
+        expr: up{job="mongodb"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: database
+        annotations:
+          summary: "MongoDB is down"
+          description: "MongoDB has been down for more than 1 minute."
+          runbook_url: "https://runbooks.dev-agency.com/mongodb-down"
+
+      - alert: MongoDBHighConnections
+        expr: mongodb_connections{type="current"} / mongodb_connections{type="available"} > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          service: database
+        annotations:
+          summary: "MongoDB high connection usage"
+          description: "MongoDB connection usage is above 80%."
+          runbook_url: "https://runbooks.dev-agency.com/mongodb-high-connections"
+
+      - alert: MongoDBSlowQueries
+        expr: rate(mongodb_op_counters_total{type="query"}[5m]) > 1000
+        for: 5m
+        labels:
+          severity: warning
+          service: database
+        annotations:
+          summary: "MongoDB slow queries detected"
+          description: "MongoDB query rate is above 1000 queries per second."
+          runbook_url: "https://runbooks.dev-agency.com/mongodb-slow-queries"
+
+      # Redis alerts
+      - alert: RedisDown
+        expr: up{job="redis"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: cache
+        annotations:
+          summary: "Redis is down"
+          description: "Redis has been down for more than 1 minute."
+          runbook_url: "https://runbooks.dev-agency.com/redis-down"
+
+      - alert: RedisHighMemoryUsage
+        expr: redis_memory_used_bytes / redis_memory_max_bytes > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          service: cache
+        annotations:
+          summary: "Redis high memory usage"
+          description: "Redis memory usage is above 80%."
+          runbook_url: "https://runbooks.dev-agency.com/redis-high-memory"
+
+      # Kubernetes cluster alerts
+      - alert: KubernetesNodeNotReady
+        expr: kube_node_status_condition{condition="Ready",status="true"} == 0
+        for: 5m
+        labels:
+          severity: critical
+          service: kubernetes
+        annotations:
+          summary: "Kubernetes node not ready"
+          description: "Node {{ $labels.node }} is not ready."
+          runbook_url: "https://runbooks.dev-agency.com/kubernetes-node-not-ready"
+
+      - alert: KubernetesPodCrashLooping
+        expr: rate(kube_pod_container_status_restarts_total[15m]) > 0
+        for: 5m
+        labels:
+          severity: warning
+          service: kubernetes
+        annotations:
+          summary: "Kubernetes pod crash looping"
+          description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is crash looping."
+          runbook_url: "https://runbooks.dev-agency.com/kubernetes-pod-crash-looping"
+
+      - alert: KubernetesDeploymentReplicasMismatch
+        expr: kube_deployment_status_replicas != kube_deployment_spec_replicas
+        for: 5m
+        labels:
+          severity: warning
+          service: kubernetes
+        annotations:
+          summary: "Kubernetes deployment replicas mismatch"
+          description: "Deployment {{ $labels.deployment }} has {{ $labels.replicas }} replicas but should have {{ $labels.spec_replicas }}."
+          runbook_url: "https://runbooks.dev-agency.com/kubernetes-deployment-replicas-mismatch"
+
+      # Application-specific alerts
+      - alert: HighAgentTaskQueueLength
+        expr: agent_task_queue_length > 100
+        for: 5m
+        labels:
+          severity: warning
+          service: dev-agency
+        annotations:
+          summary: "High agent task queue length"
+          description: "Agent task queue length is above 100."
+          runbook_url: "https://runbooks.dev-agency.com/high-agent-task-queue"
+
+      - alert: AgentExecutionFailureRate
+        expr: (rate(agent_task_failures_total[5m]) / rate(agent_task_executions_total[5m])) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          service: dev-agency
+        annotations:
+          summary: "High agent execution failure rate"
+          description: "Agent execution failure rate is above 10%."
+          runbook_url: "https://runbooks.dev-agency.com/high-agent-failure-rate"
+
+      - alert: WebSocketConnectionDrop
+        expr: rate(websocket_connections_dropped_total[5m]) > 10
+        for: 5m
+        labels:
+          severity: warning
+          service: dev-agency
+        annotations:
+          summary: "High WebSocket connection drop rate"
+          description: "WebSocket connection drop rate is above 10 per minute."
+          runbook_url: "https://runbooks.dev-agency.com/high-websocket-drop-rate"
+
+      # Security alerts
+      - alert: TooManyFailedLogins
+        expr: rate(auth_failed_login_attempts_total[5m]) > 5
+        for: 5m
+        labels:
+          severity: warning
+          service: security
+        annotations:
+          summary: "Too many failed login attempts"
+          description: "Failed login attempts rate is above 5 per minute."
+          runbook_url: "https://runbooks.dev-agency.com/too-many-failed-logins"
+
+      - alert: SuspiciousAPIActivity
+        expr: rate(http_requests_total{status="403"}[5m]) > 10
+        for: 5m
+        labels:
+          severity: warning
+          service: security
+        annotations:
+          summary: "Suspicious API activity detected"
+          description: "High rate of 403 responses detected."
+          runbook_url: "https://runbooks.dev-agency.com/suspicious-api-activity"

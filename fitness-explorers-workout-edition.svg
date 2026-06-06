@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#f0fdf4"/>
+  
+  <!-- Central Badge Circle -->
+  <circle cx="400" cy="300" r="160" fill="#16a34a" stroke="#15803d" stroke-width="8"/>
+  <circle cx="400" cy="300" r="140" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>
+  
+  <!-- Title Text at top of badge -->
+  <text x="400" y="200" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="24" font-weight="bold" fill="#15803d">FITNESS</text>
+  <text x="400" y="225" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="24" font-weight="bold" fill="#15803d">EXPLORERS</text>
+  
+  <!-- Main Character 1: Dumbbell -->
+  <g transform="translate(350, 280)">
+    <!-- Dumbbell body -->
+    <rect x="-30" y="-8" width="60" height="16" rx="8" fill="#0f766e" stroke="#134e4a" stroke-width="3"/>
+    <!-- Dumbbell weights -->
+    <circle cx="-30" cy="0" r="18" fill="#0f766e" stroke="#134e4a" stroke-width="3"/>
+    <circle cx="30" cy="0" r="18" fill="#0f766e" stroke="#134e4a" stroke-width="3"/>
+    <!-- Face -->
+    <circle cx="-8" cy="-2" r="3" fill="#ffffff"/>
+    <circle cx="8" cy="-2" r="3" fill="#ffffff"/>
+    <circle cx="-8" cy="-2" r="1.5" fill="#000000"/>
+    <circle cx="8" cy="-2" r="1.5" fill="#000000"/>
+    <path d="M -6,4 Q 0,8 6,4" stroke="#000000" stroke-width="2" fill="none"/>
+    <!-- Arms -->
+    <circle cx="-20" cy="25" r="8" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="20" cy="25" r="8" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <line x1="-15" y1="12" x2="-20" y2="17" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+    <line x1="15" y1="12" x2="20" y2="17" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+    <!-- Legs -->
+    <circle cx="-12" cy="45" r="8" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="12" cy="45" r="8" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <line x1="-8" y1="15" x2="-12" y2="37" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+    <line x1="8" y1="15" x2="12" y2="37" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Main Character 2: Water Bottle -->
+  <g transform="translate(450, 280)">
+    <!-- Bottle body -->
+    <rect x="-15" y="-20" width="30" height="50" rx="10" fill="#0ea5e9" stroke="#0284c7" stroke-width="3"/>
+    <!-- Bottle cap -->
+    <rect x="-12" y="-25" width="24" height="8" rx="4" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+    <!-- Water level -->
+    <rect x="-12" y="5" width="24" height="20" rx="8" fill="#7dd3fc"/>
+    <!-- Face -->
+    <circle cx="-5" cy="-5" r="3" fill="#ffffff"/>
+    <circle cx="5" cy="-5" r="3" fill="#ffffff"/>
+    <circle cx="-5" cy="-5" r="1.5" fill="#000000"/>
+    <circle cx="5" cy="-5" r="1.5" fill="#000000"/>
+    <path d="M -4,2 Q 0,6 4,2" stroke="#000000" stroke-width="2" fill="none"/>
+    <!-- Arms -->
+    <circle cx="-25" cy="15" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="25" cy="15" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <line x1="-15" y1="0" x2="-19" y2="9" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="15" y1="0" x2="19" y2="9" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <!-- Legs -->
+    <circle cx="-8" cy="45" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="8" cy="45" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <line x1="-8" y1="30" x2="-8" y2="39" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="8" y1="30" x2="8" y2="39" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Subtitle text at bottom of badge -->
+  <text x="400" y="380" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#15803d">WORKOUT EDITION</text>
+  
+  <!-- Surrounding Characters -->
+  
+  <!-- Kettlebell (top left) -->
+  <g transform="translate(150, 120)">
+    <circle cx="0" cy="15" r="25" fill="#7c2d12" stroke="#451a03" stroke-width="3"/>
+    <rect x="-5" y="-15" width="10" height="20" rx="5" fill="#7c2d12" stroke="#451a03" stroke-width="3"/>
+    <circle cx="-6" cy="12" r="2.5" fill="#ffffff"/>
+    <circle cx="6" cy="12" r="2.5" fill="#ffffff"/>
+    <circle cx="-6" cy="12" r="1" fill="#000000"/>
+    <circle cx="6" cy="12" r="1" fill="#000000"/>
+    <path d="M -3,18 Q 0,21 3,18" stroke="#000000" stroke-width="1.5" fill="none"/>
+    <!-- Arms and legs -->
+    <circle cx="-35" cy="25" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="35" cy="25" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="-12" cy="55" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="12" cy="55" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <line x1="-25" y1="20" x2="-29" y2="19" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="25" y1="20" x2="29" y2="19" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-10" y1="40" x2="-12" y2="49" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="10" y1="40" x2="12" y2="49" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Yoga Mat (top right) -->
+  <g transform="translate(650, 130)">
+    <rect x="-40" y="-8" width="80" height="16" rx="8" fill="#a855f7" stroke="#7c3aed" stroke-width="3"/>
+    <circle cx="-10" cy="0" r="3" fill="#ffffff"/>
+    <circle cx="10" cy="0" r="3" fill="#ffffff"/>
+    <circle cx="-10" cy="0" r="1.5" fill="#000000"/>
+    <circle cx="10" cy="0" r="1.5" fill="#000000"/>
+    <path d="M -6,4 Q 0,7 6,4" stroke="#000000" stroke-width="2" fill="none"/>
+    <!-- Arms and legs -->
+    <circle cx="-50" cy="20" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="50" cy="20" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="-15" cy="35" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="15" cy="35" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <line x1="-40" y1="8" x2="-44" y2="14" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="40" y1="8" x2="44" y2="14" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-25" y1="8" x2="-15" y2="29" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="25" y1="8" x2="15" y2="29" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Stopwatch (bottom left) -->
+  <g transform="translate(120, 480)">
+    <circle cx="0" cy="0" r="22" fill="#f59e0b" stroke="#d97706" stroke-width="3"/>
+    <rect x="-3" y="-28" width="6" height="10" rx="3" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
+    <line x1="0" y1="0" x2="0" y2="-10" stroke="#000000" stroke-width="2"/>
+    <line x1="0" y1="0" x2="8" y2="0" stroke="#000000" stroke-width="2"/>
+    <circle cx="-5" cy="-3" r="2.5" fill="#ffffff"/>
+    <circle cx="5" cy="-3" r="2.5" fill="#ffffff"/>
+    <circle cx="-5" cy="-3" r="1" fill="#000000"/>
+    <circle cx="5" cy="-3" r="1" fill="#000000"/>
+    <path d="M -3,3 Q 0,6 3,3" stroke="#000000" stroke-width="1.5" fill="none"/>
+    <!-- Arms and legs -->
+    <circle cx="-32" cy="15" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="32" cy="15" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="-10" cy="35" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="10" cy="35" r="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <line x1="-22" y1="8" x2="-26" y2="9" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="22" y1="8" x2="26" y2="9" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-8" y1="22" x2="-10" y2="29" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="8" y1="22" x2="10" y2="29" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Jump Rope (bottom right) -->
+  <g transform="translate(680, 470)">
+    <!-- Rope handles -->
+    <rect x="-35" y="-5" width="8" height="30" rx="4" fill="#ef4444" stroke="#dc2626" stroke-width="2"/>
+    <rect x="27" y="-5" width="8" height="30" rx="4" fill="#ef4444" stroke="#dc2626" stroke-width="2"/>
+    <!-- Rope curve -->
+    <path d="M -27,10 Q 0,40 27,10" stroke="#374151" stroke-width="4" fill="none"/>
+    <!-- Face on left handle -->
+    <circle cx="-31" cy="5" r="2" fill="#ffffff"/>
+    <circle cx="-31" cy="12" r="2" fill="#ffffff"/>
+    <circle cx="-31" cy="5" r="1" fill="#000000"/>
+    <circle cx="-31" cy="12" r="1" fill="#000000"/>
+    <path d="M -33,18 Q -31,20 -29,18" stroke="#000000" stroke-width="1.5" fill="none"/>
+    <!-- Arms and legs -->
+    <circle cx="-50" cy="0" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="50" cy="0" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="-20" cy="45" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="20" cy="45" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <line x1="-35" y1="0" x2="-45" y2="-2" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="35" y1="0" x2="45" y2="-2" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-27" y1="25" x2="-20" y2="40" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="27" y1="25" x2="20" y2="40" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Medicine Ball (middle left) -->
+  <g transform="translate(80, 300)">
+    <circle cx="0" cy="0" r="20" fill="#059669" stroke="#047857" stroke-width="3"/>
+    <circle cx="-5" cy="-5" r="2.5" fill="#ffffff"/>
+    <circle cx="5" cy="-5" r="2.5" fill="#ffffff"/>
+    <circle cx="-5" cy="-5" r="1" fill="#000000"/>
+    <circle cx="5" cy="-5" r="1" fill="#000000"/>
+    <path d="M -3,2 Q 0,5 3,2" stroke="#000000" stroke-width="1.5" fill="none"/>
+    <!-- Arms and legs -->
+    <circle cx="-30" cy="15" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="30" cy="15" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="-10" cy="35" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="10" cy="35" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <line x1="-20" y1="8" x2="-25" y2="10" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="20" y1="8" x2="25" y2="10" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-8" y1="20" x2="-10" y2="30" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="8" y1="20" x2="10" y2="30" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Resistance Band (middle right) -->
+  <g transform="translate(720, 300)">
+    <!-- Band handles -->
+    <rect x="-25" y="-3" width="15" height="6" rx="3" fill="#8b5cf6" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="10" y="-3" width="15" height="6" rx="3" fill="#8b5cf6" stroke="#7c3aed" stroke-width="2"/>
+    <!-- Stretchy band -->
+    <path d="M -10,0 Q 0,-15 10,0" stroke="#8b5cf6" stroke-width="3" fill="none"/>
+    <path d="M -10,0 Q 0,15 10,0" stroke="#8b5cf6" stroke-width="3" fill="none"/>
+    <!-- Face -->
+    <circle cx="-3" cy="-8" r="2" fill="#ffffff"/>
+    <circle cx="3" cy="-8" r="2" fill="#ffffff"/>
+    <circle cx="-3" cy="-8" r="1" fill="#000000"/>
+    <circle cx="3" cy="-8" r="1" fill="#000000"/>
+    <path d="M -2,-4 Q 0,-2 2,-4" stroke="#000000" stroke-width="1.5" fill="none"/>
+    <!-- Arms and legs -->
+    <circle cx="-35" cy="10" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="35" cy="10" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="-8" cy="25" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <circle cx="8" cy="25" r="5" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <line x1="-25" y1="3" x2="-30" y2="5" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="25" y1="3" x2="30" y2="5" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-5" y1="10" x2="-8" y2="20" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="5" y1="10" x2="8" y2="20" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Energy/Motivation Elements -->
+  
+  <!-- Stars around the main badge -->
+  <g fill="#fbbf24" stroke="#f59e0b" stroke-width="1">
+    <polygon points="300,180 305,190 315,190 307,198 310,208 300,202 290,208 293,198 285,190 295,190" transform="rotate(15 300 190)"/>
+    <polygon points="500,180 505,190 515,190 507,198 510,208 500,202 490,208 493,198 485,190 495,190" transform="rotate(-15 500 190)"/>
+    <polygon points="250,350 255,360 265,360 257,368 260,378 250,372 240,378 243,368 235,360 245,360" transform="rotate(25 250 360)"/>
+    <polygon points="550,350 555,360 565,360 557,368 560,378 550,372 540,378 543,368 535,360 545,360" transform="rotate(-25 550 360)"/>
+  </g>
+  
+  <!-- Motion lines for energy -->
+  <g stroke="#22c55e" stroke-width="2" opacity="0.6">
+    <line x1="200" y1="200" x2="220" y2="180" stroke-linecap="round"/>
+    <line x1="205" y1="205" x2="225" y2="185" stroke-linecap="round"/>
+    <line x1="600" y1="200" x2="580" y2="180" stroke-linecap="round"/>
+    <line x1="595" y1="205" x2="575" y2="185" stroke-linecap="round"/>
+    <line x1="200" y1="400" x2="220" y2="420" stroke-linecap="round"/>
+    <line x1="205" y1="395" x2="225" y2="415" stroke-linecap="round"/>
+    <line x1="600" y1="400" x2="580" y2="420" stroke-linecap="round"/>
+    <line x1="595" y1="395" x2="575" y2="415" stroke-linecap="round"/>
+  </g>
+  
+</svg>

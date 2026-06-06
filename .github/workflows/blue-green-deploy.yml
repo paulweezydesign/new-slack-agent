@@ -1,0 +1,352 @@
+name: Blue-Green Production Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'production'
+        type: choice
+        options:
+          - production
+          - staging
+      image_tag:
+        description: 'Docker image tag to deploy'
+        required: true
+        type: string
+      deployment_strategy:
+        description: 'Deployment strategy'
+        required: true
+        default: 'blue-green'
+        type: choice
+        options:
+          - blue-green
+          - canary
+          - rolling
+
+env:
+  KUBE_NAMESPACE: ${{ github.event.inputs.environment }}
+  IMAGE_TAG: ${{ github.event.inputs.image_tag }}
+  DEPLOYMENT_STRATEGY: ${{ github.event.inputs.deployment_strategy }}
+
+jobs:
+  validate-deployment:
+    name: Validate Deployment Configuration
+    runs-on: ubuntu-latest
+    outputs:
+      current-color: ${{ steps.detect-color.outputs.current-color }}
+      target-color: ${{ steps.detect-color.outputs.target-color }}
+      
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v3
+        with:
+          version: 'v1.28.0'
+      
+      - name: Configure Kubernetes context
+        run: |
+          mkdir -p $HOME/.kube
+          echo "${{ secrets.KUBE_CONFIG_PRODUCTION }}" | base64 -d > $HOME/.kube/config
+      
+      - name: Detect current deployment color
+        id: detect-color
+        run: |
+          # Check which color is currently active
+          CURRENT_COLOR=$(kubectl get service dev-agency-active -n $KUBE_NAMESPACE -o jsonpath='{.spec.selector.color}' 2>/dev/null || echo "blue")
+          
+          # Determine target color for deployment
+          if [ "$CURRENT_COLOR" = "blue" ]; then
+            TARGET_COLOR="green"
+          else
+            TARGET_COLOR="blue"
+          fi
+          
+          echo "current-color=$CURRENT_COLOR" >> $GITHUB_OUTPUT
+          echo "target-color=$TARGET_COLOR" >> $GITHUB_OUTPUT
+          
+          echo "Current active color: $CURRENT_COLOR"
+          echo "Target deployment color: $TARGET_COLOR"
+
+  blue-green-deploy:
+    name: Blue-Green Deployment
+    runs-on: ubuntu-latest
+    needs: validate-deployment
+    if: ${{ github.event.inputs.deployment_strategy == 'blue-green' }}
+    environment: ${{ github.event.inputs.environment }}
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v3
+        with:
+          version: 'v1.28.0'
+      
+      - name: Setup Helm
+        uses: azure/setup-helm@v3
+        with:
+          version: 'v3.12.0'
+      
+      - name: Configure Kubernetes context
+        run: |
+          mkdir -p $HOME/.kube
+          echo "${{ secrets.KUBE_CONFIG_PRODUCTION }}" | base64 -d > $HOME/.kube/config
+      
+      - name: Deploy to target color environment
+        env:
+          CURRENT_COLOR: ${{ needs.validate-deployment.outputs.current-color }}
+          TARGET_COLOR: ${{ needs.validate-deployment.outputs.target-color }}
+        run: |
+          echo "Deploying to $TARGET_COLOR environment..."
+          
+          # Deploy to target color
+          helm upgrade --install dev-agency-$TARGET_COLOR ./k8s/helm \
+            --namespace $KUBE_NAMESPACE \
+            --create-namespace \
+            --set image.tag=$IMAGE_TAG \
+            --set environment=$KUBE_NAMESPACE \
+            --set color=$TARGET_COLOR \
+            --set ingress.host=dev-agency.com \
+            --set database.host=${{ secrets.PRODUCTION_DB_HOST }} \
+            --set database.name=${{ secrets.PRODUCTION_DB_NAME }} \
+            --set secrets.mongodb.uri=${{ secrets.PRODUCTION_MONGODB_URI }} \
+            --set secrets.nextauth.secret=${{ secrets.PRODUCTION_NEXTAUTH_SECRET }} \
+            --set secrets.nextauth.url=${{ secrets.PRODUCTION_NEXTAUTH_URL }} \
+            --set replicaCount=3 \
+            --set resources.requests.memory=512Mi \
+            --set resources.requests.cpu=250m \
+            --set resources.limits.memory=1Gi \
+            --set resources.limits.cpu=500m \
+            --set service.name=dev-agency-$TARGET_COLOR \
+            --set service.port=80 \
+            --wait --timeout=15m
+      
+      - name: Wait for deployment to be ready
+        env:
+          TARGET_COLOR: ${{ needs.validate-deployment.outputs.target-color }}
+        run: |
+          echo "Waiting for $TARGET_COLOR deployment to be ready..."
+          kubectl wait --for=condition=available deployment/dev-agency-$TARGET_COLOR -n $KUBE_NAMESPACE --timeout=300s
+          
+          # Wait for all pods to be ready
+          kubectl wait --for=condition=ready pod -l app=dev-agency,color=$TARGET_COLOR -n $KUBE_NAMESPACE --timeout=300s
+      
+      - name: Run health checks on target environment
+        env:
+          TARGET_COLOR: ${{ needs.validate-deployment.outputs.target-color }}
+        run: |
+          echo "Running health checks on $TARGET_COLOR environment..."
+          
+          # Port forward to test the service directly
+          kubectl port-forward service/dev-agency-$TARGET_COLOR 8080:80 -n $KUBE_NAMESPACE &
+          PORT_FORWARD_PID=$!
+          
+          # Wait for port forward to be ready
+          sleep 10
+          
+          # Run health checks
+          for i in {1..10}; do
+            if curl -f http://localhost:8080/api/health; then
+              echo "Health check $i passed"
+              sleep 5
+            else
+              echo "Health check $i failed"
+              kill $PORT_FORWARD_PID
+              exit 1
+            fi
+          done
+          
+          kill $PORT_FORWARD_PID
+          echo "All health checks passed!"
+      
+      - name: Switch traffic to new deployment
+        env:
+          CURRENT_COLOR: ${{ needs.validate-deployment.outputs.current-color }}
+          TARGET_COLOR: ${{ needs.validate-deployment.outputs.target-color }}
+        run: |
+          echo "Switching traffic from $CURRENT_COLOR to $TARGET_COLOR..."
+          
+          # Update the active service to point to the new deployment
+          kubectl patch service dev-agency-active -n $KUBE_NAMESPACE -p '{"spec":{"selector":{"color":"'$TARGET_COLOR'"}}}'
+          
+          # Verify the switch
+          ACTIVE_COLOR=$(kubectl get service dev-agency-active -n $KUBE_NAMESPACE -o jsonpath='{.spec.selector.color}')
+          if [ "$ACTIVE_COLOR" = "$TARGET_COLOR" ]; then
+            echo "Traffic successfully switched to $TARGET_COLOR"
+          else
+            echo "Failed to switch traffic"
+            exit 1
+          fi
+      
+      - name: Verify production deployment
+        env:
+          TARGET_COLOR: ${{ needs.validate-deployment.outputs.target-color }}
+        run: |
+          echo "Verifying production deployment..."
+          
+          # Wait a bit for traffic to stabilize
+          sleep 30
+          
+          # Run final production health check
+          curl -f https://dev-agency.com/api/health || exit 1
+          
+          echo "Production deployment verified successfully!"
+      
+      - name: Cleanup old deployment
+        env:
+          CURRENT_COLOR: ${{ needs.validate-deployment.outputs.current-color }}
+        run: |
+          echo "Cleaning up old $CURRENT_COLOR deployment..."
+          
+          # Scale down old deployment
+          kubectl scale deployment dev-agency-$CURRENT_COLOR --replicas=0 -n $KUBE_NAMESPACE
+          
+          # Optional: Delete old deployment after verification period
+          # kubectl delete deployment dev-agency-$CURRENT_COLOR -n $KUBE_NAMESPACE
+          
+          echo "Old deployment scaled down"
+
+  canary-deploy:
+    name: Canary Deployment
+    runs-on: ubuntu-latest
+    needs: validate-deployment
+    if: ${{ github.event.inputs.deployment_strategy == 'canary' }}
+    environment: ${{ github.event.inputs.environment }}
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v3
+        with:
+          version: 'v1.28.0'
+      
+      - name: Setup Helm
+        uses: azure/setup-helm@v3
+        with:
+          version: 'v3.12.0'
+      
+      - name: Configure Kubernetes context
+        run: |
+          mkdir -p $HOME/.kube
+          echo "${{ secrets.KUBE_CONFIG_PRODUCTION }}" | base64 -d > $HOME/.kube/config
+      
+      - name: Deploy canary (10% traffic)
+        run: |
+          echo "Deploying canary with 10% traffic..."
+          
+          # Deploy canary version
+          helm upgrade --install dev-agency-canary ./k8s/helm \
+            --namespace $KUBE_NAMESPACE \
+            --create-namespace \
+            --set image.tag=$IMAGE_TAG \
+            --set environment=$KUBE_NAMESPACE \
+            --set color=canary \
+            --set replicaCount=1 \
+            --set service.name=dev-agency-canary \
+            --set ingress.annotations."nginx\.ingress\.kubernetes\.io/canary"=true \
+            --set ingress.annotations."nginx\.ingress\.kubernetes\.io/canary-weight"=10 \
+            --wait --timeout=10m
+      
+      - name: Monitor canary deployment
+        run: |
+          echo "Monitoring canary deployment for 5 minutes..."
+          
+          # Monitor metrics and health for 5 minutes
+          for i in {1..30}; do
+            kubectl get pods -l app=dev-agency,color=canary -n $KUBE_NAMESPACE
+            
+            # Check if canary is healthy
+            if ! kubectl get pods -l app=dev-agency,color=canary -n $KUBE_NAMESPACE | grep -q "Running"; then
+              echo "Canary deployment unhealthy, rolling back..."
+              kubectl delete deployment dev-agency-canary -n $KUBE_NAMESPACE
+              exit 1
+            fi
+            
+            sleep 10
+          done
+          
+          echo "Canary monitoring completed successfully"
+      
+      - name: Increase canary traffic to 50%
+        run: |
+          echo "Increasing canary traffic to 50%..."
+          
+          kubectl patch ingress dev-agency-canary -n $KUBE_NAMESPACE -p '{"metadata":{"annotations":{"nginx.ingress.kubernetes.io/canary-weight":"50"}}}'
+          
+          # Monitor for another 5 minutes
+          sleep 300
+      
+      - name: Complete canary deployment
+        run: |
+          echo "Completing canary deployment..."
+          
+          # Update main deployment
+          kubectl patch deployment dev-agency -n $KUBE_NAMESPACE -p '{"spec":{"template":{"spec":{"containers":[{"name":"dev-agency","image":"ghcr.io/your-org/dev-agency:'$IMAGE_TAG'"}]}}}}'
+          
+          # Wait for rollout
+          kubectl rollout status deployment/dev-agency -n $KUBE_NAMESPACE --timeout=600s
+          
+          # Clean up canary
+          kubectl delete deployment dev-agency-canary -n $KUBE_NAMESPACE
+          kubectl delete ingress dev-agency-canary -n $KUBE_NAMESPACE
+          
+          echo "Canary deployment completed successfully"
+
+  rollback:
+    name: Rollback Deployment
+    runs-on: ubuntu-latest
+    needs: [validate-deployment, blue-green-deploy]
+    if: ${{ failure() && github.event.inputs.deployment_strategy == 'blue-green' }}
+    environment: ${{ github.event.inputs.environment }}
+    
+    steps:
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v3
+        with:
+          version: 'v1.28.0'
+      
+      - name: Configure Kubernetes context
+        run: |
+          mkdir -p $HOME/.kube
+          echo "${{ secrets.KUBE_CONFIG_PRODUCTION }}" | base64 -d > $HOME/.kube/config
+      
+      - name: Rollback to previous version
+        env:
+          CURRENT_COLOR: ${{ needs.validate-deployment.outputs.current-color }}
+          TARGET_COLOR: ${{ needs.validate-deployment.outputs.target-color }}
+        run: |
+          echo "Rolling back to $CURRENT_COLOR..."
+          
+          # Switch traffic back to previous version
+          kubectl patch service dev-agency-active -n $KUBE_NAMESPACE -p '{"spec":{"selector":{"color":"'$CURRENT_COLOR'"}}}'
+          
+          # Clean up failed deployment
+          kubectl delete deployment dev-agency-$TARGET_COLOR -n $KUBE_NAMESPACE || true
+          
+          echo "Rollback completed"
+
+  notify:
+    name: Send Deployment Notification
+    runs-on: ubuntu-latest
+    needs: [blue-green-deploy, canary-deploy]
+    if: always()
+    
+    steps:
+      - name: Send notification
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          channel: '#deployments'
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+          message: |
+            ${{ github.event.inputs.deployment_strategy }} deployment ${{ job.status }}!
+            Environment: ${{ github.event.inputs.environment }}
+            Image Tag: ${{ github.event.inputs.image_tag }}
+            Strategy: ${{ github.event.inputs.deployment_strategy }}

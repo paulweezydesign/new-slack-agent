@@ -1,0 +1,266 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#f0f8ff"/>
+  
+  <!-- Central Logo Badge -->
+  <circle cx="400" cy="300" r="120" fill="#2c5282" stroke="#1a365d" stroke-width="6"/>
+  <circle cx="400" cy="300" r="110" fill="#3182ce"/>
+  
+  <!-- Central Characters - Laptop and Smartphone shaking hands -->
+  <!-- Laptop Character -->
+  <g transform="translate(350, 280)">
+    <!-- Laptop body -->
+    <rect x="0" y="0" width="40" height="25" rx="3" fill="#4a5568" stroke="#2d3748" stroke-width="2"/>
+    <!-- Laptop screen -->
+    <rect x="2" y="-20" width="36" height="22" rx="2" fill="#1a202c" stroke="#2d3748" stroke-width="2"/>
+    <!-- Screen content -->
+    <rect x="5" y="-17" width="30" height="16" fill="#48bb78"/>
+    <rect x="7" y="-15" width="6" height="2" fill="#ffffff"/>
+    <rect x="7" y="-12" width="10" height="2" fill="#ffffff"/>
+    <rect x="7" y="-9" width="8" height="2" fill="#ffffff"/>
+    
+    <!-- Face -->
+    <circle cx="20" cy="12" r="8" fill="#fbb6ce"/>
+    <!-- Eyes -->
+    <circle cx="17" cy="10" r="1.5" fill="#1a202c"/>
+    <circle cx="23" cy="10" r="1.5" fill="#1a202c"/>
+    <!-- Smile -->
+    <path d="M 16 14 Q 20 16 24 14" stroke="#1a202c" stroke-width="1.5" fill="none"/>
+    
+    <!-- Arms -->
+    <circle cx="10" cy="15" r="3" fill="#fbb6ce"/>
+    <rect x="8" y="12" width="6" height="15" fill="#3182ce"/>
+    <circle cx="35" cy="15" r="3" fill="#fbb6ce"/>
+    <rect x="32" y="12" width="6" height="15" fill="#3182ce"/>
+    
+    <!-- Legs -->
+    <circle cx="15" cy="35" r="3" fill="#fbb6ce"/>
+    <rect x="12" y="25" width="6" height="15" fill="#3182ce"/>
+    <circle cx="25" cy="35" r="3" fill="#fbb6ce"/>
+    <rect x="22" y="25" width="6" height="15" fill="#3182ce"/>
+  </g>
+  
+  <!-- Smartphone Character -->
+  <g transform="translate(420, 280)">
+    <!-- Phone body -->
+    <rect x="0" y="0" width="20" height="35" rx="4" fill="#2d3748" stroke="#1a202c" stroke-width="2"/>
+    <!-- Screen -->
+    <rect x="2" y="3" width="16" height="25" rx="2" fill="#4299e1"/>
+    <!-- App icons -->
+    <circle cx="6" cy="8" r="1.5" fill="#ffffff"/>
+    <circle cx="10" cy="8" r="1.5" fill="#ffffff"/>
+    <circle cx="14" cy="8" r="1.5" fill="#ffffff"/>
+    <rect x="5" y="12" width="10" height="2" fill="#ffffff"/>
+    <rect x="5" y="15" width="8" height="2" fill="#ffffff"/>
+    
+    <!-- Face -->
+    <circle cx="10" cy="42" r="6" fill="#fbb6ce"/>
+    <!-- Eyes -->
+    <circle cx="8" cy="40" r="1" fill="#1a202c"/>
+    <circle cx="12" cy="40" r="1" fill="#1a202c"/>
+    <!-- Smile -->
+    <path d="M 7 43 Q 10 45 13 43" stroke="#1a202c" stroke-width="1" fill="none"/>
+    
+    <!-- Arms -->
+    <circle cx="-5" cy="20" r="2.5" fill="#fbb6ce"/>
+    <rect x="-8" y="17" width="5" height="12" fill="#3182ce"/>
+    <circle cx="25" cy="20" r="2.5" fill="#fbb6ce"/>
+    <rect x="23" y="17" width="5" height="12" fill="#3182ce"/>
+    
+    <!-- Legs -->
+    <circle cx="6" cy="55" r="2.5" fill="#fbb6ce"/>
+    <rect x="3" y="48" width="5" height="12" fill="#3182ce"/>
+    <circle cx="14" cy="55" r="2.5" fill="#fbb6ce"/>
+    <rect x="11" y="48" width="5" height="12" fill="#3182ce"/>
+  </g>
+  
+  <!-- Handshake between laptop and phone -->
+  <ellipse cx="400" cy="295" rx="8" ry="4" fill="#fbb6ce"/>
+  
+  <!-- Text in Badge -->
+  <text x="400" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white">CODE EXPLORERS</text>
+  <text x="400" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="white">DEVELOPER EDITION</text>
+  
+  <!-- Surrounding Characters -->
+  
+  <!-- Code Editor Character (Top Left) -->
+  <g transform="translate(150, 120)">
+    <!-- Editor window -->
+    <rect x="0" y="0" width="60" height="40" rx="4" fill="#2d3748" stroke="#1a202c" stroke-width="2"/>
+    <!-- Title bar -->
+    <rect x="0" y="0" width="60" height="8" rx="4" fill="#4a5568"/>
+    <circle cx="6" cy="4" r="1.5" fill="#f56565"/>
+    <circle cx="12" cy="4" r="1.5" fill="#ed8936"/>
+    <circle cx="18" cy="4" r="1.5" fill="#48bb78"/>
+    
+    <!-- Code lines -->
+    <rect x="4" y="12" width="15" height="2" fill="#4299e1"/>
+    <rect x="8" y="16" width="20" height="2" fill="#48bb78"/>
+    <rect x="4" y="20" width="25" height="2" fill="#ed8936"/>
+    <rect x="8" y="24" width="18" height="2" fill="#9f7aea"/>
+    
+    <!-- Face -->
+    <circle cx="30" cy="50" r="8" fill="#fbb6ce"/>
+    <circle cx="27" cy="48" r="1.5" fill="#1a202c"/>
+    <circle cx="33" cy="48" r="1.5" fill="#1a202c"/>
+    <path d="M 26 52 Q 30 54 34 52" stroke="#1a202c" stroke-width="1.5" fill="none"/>
+    
+    <!-- Arms and legs -->
+    <rect x="18" y="45" width="8" height="15" fill="#3182ce"/>
+    <rect x="34" y="45" width="8" height="15" fill="#3182ce"/>
+    <rect x="22" y="58" width="6" height="12" fill="#3182ce"/>
+    <rect x="32" y="58" width="6" height="12" fill="#3182ce"/>
+    <circle cx="22" cy="72" r="3" fill="#fbb6ce"/>
+    <circle cx="35" cy="72" r="3" fill="#fbb6ce"/>
+  </g>
+  
+  <!-- Database Character (Top Right) -->
+  <g transform="translate(590, 120)">
+    <!-- Database cylinders -->
+    <ellipse cx="30" cy="10" rx="25" ry="8" fill="#4a5568" stroke="#2d3748" stroke-width="2"/>
+    <rect x="5" y="10" width="50" height="12" fill="#4a5568"/>
+    <ellipse cx="30" cy="22" rx="25" ry="8" fill="#4a5568" stroke="#2d3748" stroke-width="2"/>
+    <rect x="5" y="22" width="50" height="12" fill="#4a5568"/>
+    <ellipse cx="30" cy="34" rx="25" ry="8" fill="#4a5568" stroke="#2d3748" stroke-width="2"/>
+    
+    <!-- Data indicators -->
+    <rect x="15" y="12" width="30" height="2" fill="#4299e1"/>
+    <rect x="15" y="24" width="30" height="2" fill="#48bb78"/>
+    <rect x="15" y="30" width="30" height="2" fill="#ed8936"/>
+    
+    <!-- Face -->
+    <circle cx="30" cy="50" r="8" fill="#fbb6ce"/>
+    <circle cx="27" cy="48" r="1.5" fill="#1a202c"/>
+    <circle cx="33" cy="48" r="1.5" fill="#1a202c"/>
+    <path d="M 26 52 Q 30 54 34 52" stroke="#1a202c" stroke-width="1.5" fill="none"/>
+    
+    <!-- Arms and legs -->
+    <rect x="18" y="45" width="8" height="15" fill="#3182ce"/>
+    <rect x="34" y="45" width="8" height="15" fill="#3182ce"/>
+    <rect x="22" y="58" width="6" height="12" fill="#3182ce"/>
+    <rect x="32" y="58" width="6" height="12" fill="#3182ce"/>
+    <circle cx="22" cy="72" r="3" fill="#fbb6ce"/>
+    <circle cx="35" cy="72" r="3" fill="#fbb6ce"/>
+  </g>
+  
+  <!-- Terminal Character (Bottom Left) -->
+  <g transform="translate(150, 450)">
+    <!-- Terminal window -->
+    <rect x="0" y="0" width="60" height="40" rx="4" fill="#1a202c" stroke="#2d3748" stroke-width="2"/>
+    <!-- Terminal lines -->
+    <text x="4" y="12" font-family="monospace" font-size="6" fill="#48bb78">$ npm install</text>
+    <text x="4" y="20" font-family="monospace" font-size="6" fill="#4299e1">$ git commit -m</text>
+    <text x="4" y="28" font-family="monospace" font-size="6" fill="#ed8936">$ node server.js</text>
+    <rect x="4" y="32" width="8" height="2" fill="#48bb78"/>
+    
+    <!-- Face -->
+    <circle cx="30" cy="50" r="8" fill="#fbb6ce"/>
+    <circle cx="27" cy="48" r="1.5" fill="#1a202c"/>
+    <circle cx="33" cy="48" r="1.5" fill="#1a202c"/>
+    <path d="M 26 52 Q 30 54 34 52" stroke="#1a202c" stroke-width="1.5" fill="none"/>
+    
+    <!-- Arms and legs -->
+    <rect x="18" y="45" width="8" height="15" fill="#3182ce"/>
+    <rect x="34" y="45" width="8" height="15" fill="#3182ce"/>
+    <rect x="22" y="58" width="6" height="12" fill="#3182ce"/>
+    <rect x="32" y="58" width="6" height="12" fill="#3182ce"/>
+    <circle cx="22" cy="72" r="3" fill="#fbb6ce"/>
+    <circle cx="35" cy="72" r="3" fill="#fbb6ce"/>
+  </g>
+  
+  <!-- API Character (Bottom Right) -->
+  <g transform="translate(590, 450)">
+    <!-- API symbol -->
+    <rect x="10" y="5" width="40" height="30" rx="6" fill="#2d3748" stroke="#1a202c" stroke-width="2"/>
+    <text x="30" y="22" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4299e1">API</text>
+    
+    <!-- Connection lines -->
+    <line x1="5" y1="20" x2="10" y2="20" stroke="#48bb78" stroke-width="3"/>
+    <line x1="50" y1="20" x2="55" y2="20" stroke="#48bb78" stroke-width="3"/>
+    <circle cx="5" cy="20" r="2" fill="#48bb78"/>
+    <circle cx="55" cy="20" r="2" fill="#48bb78"/>
+    
+    <!-- Face -->
+    <circle cx="30" cy="50" r="8" fill="#fbb6ce"/>
+    <circle cx="27" cy="48" r="1.5" fill="#1a202c"/>
+    <circle cx="33" cy="48" r="1.5" fill="#1a202c"/>
+    <path d="M 26 52 Q 30 54 34 52" stroke="#1a202c" stroke-width="1.5" fill="none"/>
+    
+    <!-- Arms and legs -->
+    <rect x="18" y="45" width="8" height="15" fill="#3182ce"/>
+    <rect x="34" y="45" width="8" height="15" fill="#3182ce"/>
+    <rect x="22" y="58" width="6" height="12" fill="#3182ce"/>
+    <rect x="32" y="58" width="6" height="12" fill="#3182ce"/>
+    <circle cx="22" cy="72" r="3" fill="#fbb6ce"/>
+    <circle cx="35" cy="72" r="3" fill="#fbb6ce"/>
+  </g>
+  
+  <!-- Cloud/Server Character (Left Side) -->
+  <g transform="translate(80, 300)">
+    <!-- Cloud shape -->
+    <circle cx="15" cy="15" r="12" fill="#e2e8f0"/>
+    <circle cx="25" cy="12" r="8" fill="#e2e8f0"/>
+    <circle cx="35" cy="15" r="10" fill="#e2e8f0"/>
+    <circle cx="20" cy="20" r="15" fill="#e2e8f0"/>
+    <circle cx="30" cy="22" r="12" fill="#e2e8f0"/>
+    
+    <!-- Server lines -->
+    <rect x="15" y="15" width="20" height="2" fill="#4a5568"/>
+    <rect x="15" y="19" width="20" height="2" fill="#4a5568"/>
+    <circle cx="32" cy="16" r="1" fill="#48bb78"/>
+    <circle cx="32" cy="20" r="1" fill="#ed8936"/>
+    
+    <!-- Face -->
+    <circle cx="25" cy="40" r="8" fill="#fbb6ce"/>
+    <circle cx="22" cy="38" r="1.5" fill="#1a202c"/>
+    <circle cx="28" cy="38" r="1.5" fill="#1a202c"/>
+    <path d="M 21 42 Q 25 44 29 42" stroke="#1a202c" stroke-width="1.5" fill="none"/>
+    
+    <!-- Arms and legs -->
+    <rect x="13" y="35" width="8" height="15" fill="#3182ce"/>
+    <rect x="29" y="35" width="8" height="15" fill="#3182ce"/>
+    <rect x="17" y="48" width="6" height="12" fill="#3182ce"/>
+    <rect x="27" y="48" width="6" height="12" fill="#3182ce"/>
+    <circle cx="17" cy="62" r="3" fill="#fbb6ce"/>
+    <circle cx="30" cy="62" r="3" fill="#fbb6ce"/>
+  </g>
+  
+  <!-- Git Character (Right Side) -->
+  <g transform="translate(670, 300)">
+    <!-- Git branching diagram -->
+    <circle cx="15" cy="5" r="4" fill="#f56565"/>
+    <circle cx="25" cy="15" r="4" fill="#48bb78"/>
+    <circle cx="15" cy="25" r="4" fill="#4299e1"/>
+    <line x1="15" y1="9" x2="15" y2="21" stroke="#4a5568" stroke-width="2"/>
+    <line x1="19" y1="9" x2="21" y2="11" stroke="#4a5568" stroke-width="2"/>
+    <line x1="21" y1="19" x2="19" y2="21" stroke="#4a5568" stroke-width="2"/>
+    
+    <!-- Face -->
+    <circle cx="20" cy="40" r="8" fill="#fbb6ce"/>
+    <circle cx="17" cy="38" r="1.5" fill="#1a202c"/>
+    <circle cx="23" cy="38" r="1.5" fill="#1a202c"/>
+    <path d="M 16 42 Q 20 44 24 42" stroke="#1a202c" stroke-width="1.5" fill="none"/>
+    
+    <!-- Arms and legs -->
+    <rect x="8" y="35" width="8" height="15" fill="#3182ce"/>
+    <rect x="24" y="35" width="8" height="15" fill="#3182ce"/>
+    <rect x="12" y="48" width="6" height="12" fill="#3182ce"/>
+    <rect x="22" y="48" width="6" height="12" fill="#3182ce"/>
+    <circle cx="12" cy="62" r="3" fill="#fbb6ce"/>
+    <circle cx="25" cy="62" r="3" fill="#fbb6ce"/>
+  </g>
+  
+  <!-- Connecting lines between characters -->
+  <g stroke="#4299e1" stroke-width="2" fill="none" opacity="0.3">
+    <line x1="180" y1="180" x2="320" y2="240"/>
+    <line x1="620" y1="180" x2="480" y2="240"/>
+    <line x1="180" y1="480" x2="320" y2="420"/>
+    <line x1="620" y1="480" x2="480" y2="420"/>
+    <line x1="130" y1="340" x2="280" y2="340"/>
+    <line x1="670" y1="340" x2="520" y2="340"/>
+  </g>
+  
+  <!-- Title at top -->
+  <text x="400" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#2d3748">CODE EXPLORERS</text>
+  <text x="400" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#4a5568">Developer Edition</text>
+</svg>

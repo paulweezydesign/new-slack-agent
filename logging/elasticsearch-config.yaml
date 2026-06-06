@@ -1,0 +1,261 @@
+apiVersion: elasticsearch.k8s.elastic.co/v1
+kind: Elasticsearch
+metadata:
+  name: dev-agency-logs
+  namespace: logging
+spec:
+  version: 8.5.0
+  nodeSets:
+  - name: default
+    count: 3
+    config:
+      node.store.allow_mmap: false
+      xpack.security.enabled: true
+      xpack.security.transport.ssl.enabled: true
+      xpack.security.transport.ssl.verification_mode: certificate
+      xpack.security.transport.ssl.keystore.path: /usr/share/elasticsearch/config/certs/elastic-certificates.p12
+      xpack.security.transport.ssl.truststore.path: /usr/share/elasticsearch/config/certs/elastic-certificates.p12
+      xpack.security.http.ssl.enabled: true
+      xpack.security.http.ssl.keystore.path: /usr/share/elasticsearch/config/certs/elastic-certificates.p12
+    podTemplate:
+      metadata:
+        labels:
+          app: elasticsearch
+      spec:
+        containers:
+        - name: elasticsearch
+          env:
+          - name: ES_JAVA_OPTS
+            value: "-Xms2g -Xmx2g"
+          resources:
+            requests:
+              memory: 2Gi
+              cpu: 1000m
+            limits:
+              memory: 4Gi
+              cpu: 2000m
+    volumeClaimTemplates:
+    - metadata:
+        name: elasticsearch-data
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 100Gi
+        storageClassName: fast-ssd
+
+---
+apiVersion: kibana.k8s.elastic.co/v1
+kind: Kibana
+metadata:
+  name: dev-agency-kibana
+  namespace: logging
+spec:
+  version: 8.5.0
+  count: 1
+  elasticsearchRef:
+    name: dev-agency-logs
+  config:
+    server.publicBaseUrl: "https://kibana.dev-agency.local"
+    xpack.security.enabled: true
+    xpack.security.session.idleTimeout: "1h"
+    xpack.security.session.lifespan: "8h"
+  podTemplate:
+    metadata:
+      labels:
+        app: kibana
+    spec:
+      containers:
+      - name: kibana
+        resources:
+          requests:
+            memory: 1Gi
+            cpu: 500m
+          limits:
+            memory: 2Gi
+            cpu: 1000m
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch
+  namespace: logging
+  labels:
+    app: elasticsearch
+spec:
+  ports:
+  - port: 9200
+    name: http
+  - port: 9300
+    name: transport
+  selector:
+    elasticsearch.k8s.elastic.co/cluster-name: dev-agency-logs
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kibana-ingress
+  namespace: logging
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - kibana.dev-agency.local
+    secretName: kibana-tls
+  rules:
+  - host: kibana.dev-agency.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: dev-agency-kibana-kb-http
+            port:
+              number: 5601
+
+---
+# Index templates for structured logging
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: elasticsearch-index-templates
+  namespace: logging
+data:
+  dev-agency-template.json: |
+    {
+      "index_patterns": ["dev-agency-*"],
+      "template": {
+        "settings": {
+          "number_of_shards": 3,
+          "number_of_replicas": 1,
+          "index.refresh_interval": "5s",
+          "index.max_result_window": 50000
+        },
+        "mappings": {
+          "properties": {
+            "@timestamp": {
+              "type": "date"
+            },
+            "level": {
+              "type": "keyword"
+            },
+            "message": {
+              "type": "text",
+              "fields": {
+                "keyword": {
+                  "type": "keyword",
+                  "ignore_above": 256
+                }
+              }
+            },
+            "service": {
+              "type": "keyword"
+            },
+            "environment": {
+              "type": "keyword"
+            },
+            "requestId": {
+              "type": "keyword"
+            },
+            "userId": {
+              "type": "keyword"
+            },
+            "tenantId": {
+              "type": "keyword"
+            },
+            "kubernetes": {
+              "properties": {
+                "namespace_name": {
+                  "type": "keyword"
+                },
+                "pod_name": {
+                  "type": "keyword"
+                },
+                "container_name": {
+                  "type": "keyword"
+                },
+                "labels": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+  security-alerts-template.json: |
+    {
+      "index_patterns": ["security-alerts-*"],
+      "template": {
+        "settings": {
+          "number_of_shards": 1,
+          "number_of_replicas": 2,
+          "index.refresh_interval": "1s"
+        },
+        "mappings": {
+          "properties": {
+            "@timestamp": {
+              "type": "date"
+            },
+            "severity": {
+              "type": "keyword"
+            },
+            "event_type": {
+              "type": "keyword"
+            },
+            "source_ip": {
+              "type": "ip"
+            },
+            "user_agent": {
+              "type": "text"
+            },
+            "alert_rule": {
+              "type": "keyword"
+            },
+            "details": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+
+  error-logs-template.json: |
+    {
+      "index_patterns": ["error-logs-*"],
+      "template": {
+        "settings": {
+          "number_of_shards": 2,
+          "number_of_replicas": 1,
+          "index.refresh_interval": "2s"
+        },
+        "mappings": {
+          "properties": {
+            "@timestamp": {
+              "type": "date"
+            },
+            "error_type": {
+              "type": "keyword"
+            },
+            "stack_trace": {
+              "type": "text"
+            },
+            "error_code": {
+              "type": "keyword"
+            },
+            "context": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
